@@ -136,12 +136,23 @@ Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${detail
 }
 function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open")}
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
-function placeWebsiteOrder(event){
+const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
+async function placeWebsiteOrder(event){
  event.preventDefault();if(!Object.keys(cart).length){alert("Your cart is empty.");closeCheckout();return}
  const details={name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),payment:document.getElementById("paymentMethod").value,notes:document.getElementById("orderNotes").value.trim()};
  if(!details.name||!details.phone||!details.address){alert("Please fill in your name, mobile number and delivery address.");return}
+ const entries=Object.entries(cart);
+ const total=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
+ const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage(details));
- window.open(url,"_blank");
+ const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
+  window.open(url,"_blank");alert("Order saved! WhatsApp is opening so you can send it to the shop.");
+ }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("WhatsApp is opening, but online order saving failed. Please send the WhatsApp message to confirm your order.");}
+ finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
 }
 function sendOrder(){
  const entries=Object.entries(cart);if(!entries.length){alert("Please add items to your cart first.");return}
