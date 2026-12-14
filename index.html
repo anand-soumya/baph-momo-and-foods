@@ -1,1 +1,154 @@
-See uploaded source file from local project.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24130f">
+<title>Bhaph Momo & Foods | Fresh Street Food</title>
+<style>
+:root{--ink:#24130f;--cream:#fff8ef;--orange:#f07832;--red:#b93624;--muted:#796b63;--line:#eaded2;--green:#24734b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--ink);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;font-size:20px;letter-spacing:.2px}.brand span{color:#ffad6c}.nav{display:flex;gap:18px;align-items:center}.nav a{color:#fff;text-decoration:none;font-size:14px}
+.cart-pill{background:var(--orange);color:#21110d;border:0;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer}
+.hero{padding:68px 5%;background:linear-gradient(115deg,rgba(36,19,15,.96),rgba(75,35,20,.82)),url('https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
+.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:#ffb77f;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;max-width:650px;margin:12px 0}.hero p{max-width:540px;color:#f3e5da;line-height:1.7}
+.cta{display:inline-block;margin-top:14px;background:var(--orange);color:#21110d;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+.wrap{max-width:1100px;margin:auto;padding:44px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section-head h2{font-size:30px;margin:0 0 6px}.section-head p{margin:0;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filter{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}.filter.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.item{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.item img{width:100%;height:165px;object-fit:cover;background:#eaded2}.item-body{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.item h3{margin:0;font-size:18px}.item p{margin:0;color:var(--muted);font-size:13px;line-height:1.45;min-height:34px}.item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.price{font-size:19px;font-weight:900}.add{border:0;background:var(--orange);padding:10px 13px;border-radius:9px;font-weight:800;cursor:pointer}
+.notice{background:#fff0df;border:1px solid #f4d3b4;border-radius:12px;padding:13px 15px;color:#6e3a1b;font-size:13px;margin-top:18px}
+.about{background:#f4e9dd}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.about-grid img{width:100%;height:280px;object-fit:cover;border-radius:18px}.about h2{font-size:30px;margin-top:0}.about p{color:var(--muted);line-height:1.7}
+footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}footer p{margin:7px 0;color:#d8c7bb;font-size:14px}
+.cart-panel{position:fixed;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));background:white;border:1px solid var(--line);box-shadow:0 14px 50px #24130f30;border-radius:18px;padding:18px;z-index:10;display:none;max-height:78vh;overflow:auto}.cart-panel.open{display:block}.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-head h3{margin:0}.close{border:0;background:#f4e9dd;border-radius:8px;padding:7px 10px;cursor:pointer}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.qty button{border:0;background:#f4e9dd;border-radius:6px;padding:4px 8px;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:15px 0}.checkout{width:100%;border:0;background:var(--green);color:white;font-weight:900;padding:14px;border-radius:10px;cursor:pointer}.empty{color:var(--muted);padding:18px 0}
+.checkout-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.checkout-secondary{width:100%;border:1px solid var(--line);background:#fff8ef;color:var(--ink);font-weight:800;padding:13px;border-radius:10px;cursor:pointer}.checkout-modal{position:fixed;inset:0;background:#160d0bd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.checkout-modal.open{display:flex}.checkout-box{width:min(480px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 18px 60px #0005}.checkout-box h3{margin:0 0 6px}.checkout-box .sub{color:var(--muted);font-size:13px;margin:0 0 17px}.field{display:block;margin:12px 0}.field span{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}.field textarea{min-height:75px;resize:vertical}.form-buttons{display:flex;gap:9px;margin-top:16px}.form-buttons button{flex:1}.confirm-order{border:0;background:var(--green);color:white;font-weight:800;padding:13px;border-radius:10px;cursor:pointer}.cancel-order{border:1px solid var(--line);background:#fff8ef;padding:13px;border-radius:10px;cursor:pointer}@media(max-width:460px){.checkout-actions{grid-template-columns:1fr}}
+@media(max-width:760px){.nav a{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:52px 5%}.about-grid{grid-template-columns:1fr}.item img{height:135px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr;gap:10px}.item img{height:115px}.item-body{padding:11px}.item h3{font-size:15px}.item p{font-size:12px}.add{padding:8px 9px;font-size:12px}.price{font-size:16px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BHAPH <span>MOMO & FOODS</span></div>
+  <nav class="nav"><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="cart-pill" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Fresh • Hot • Street Food</div>
+  <h1>Cravings meet their momo match.</h1>
+  <p>Steamed, fried, crispy and saucy favourites — freshly prepared for your momo moments.</p>
+  <a class="cta" href="#menu">Explore Menu</a>
+ </div>
+</section>
+<main>
+<section class="wrap" id="menu">
+ <div class="section-head"><div><h2>Our Menu</h2><p>Choose your favourites and add them to your cart.</p></div></div>
+ <div class="filters">
+  <button class="filter active" onclick="filterMenu('all',this)">All</button>
+  <button class="filter" onclick="filterMenu('classic',this)">Classic</button>
+  <button class="filter" onclick="filterMenu('special',this)">Special</button>
+  <button class="filter" onclick="filterMenu('other',this)">Other</button>
+ </div>
+ <div class="grid" id="menuGrid"></div>
+ <div class="notice">Prices shown are the current menu prices. Spring Roll price is available on request. Please confirm availability while ordering.</div>
+</section>
+<section class="about" id="about">
+ <div class="wrap about-grid">
+  <div><div class="eyebrow">Our food, your mood</div><h2>Street-food flavour, made fresh.</h2><p>Welcome to Bhaph Momo & Foods. Find your favourite momo styles in one place. Browse the menu, add items to your cart and send your order directly on WhatsApp.</p></div>
+  <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1000&q=85" alt="Fresh momos served with dipping sauce">
+ </div>
+</section>
+</main>
+<footer id="contact">
+ <div class="brand">BHAPH <span>MOMO & FOODS</span></div>
+ <p>Ranchi, Jharkhand</p>
+ <p>Call / WhatsApp: <a style="color:#ffb77f" href="https://wa.me/917366811035">+91 73668 11035</a></p>
+ <p>Fresh street food • Made for momo lovers</p>
+</footer>
+<aside class="cart-panel" id="cartPanel">
+ <div class="cart-head"><h3>Your Cart</h3><button class="close" onclick="toggleCart()">Close</button></div>
+ <div id="cartLines"></div>
+ <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+ <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Quick WhatsApp</button></div>
+</aside>
+<div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+ <form class="checkout-box" onsubmit="placeWebsiteOrder(event)">
+  <h3 id="checkoutTitle">Complete your order</h3>
+  <p class="sub">Enter your details. Your order will be prepared as a WhatsApp message for the shop.</p>
+  <label class="field"><span>Full name *</span><input id="customerName" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
+  <label class="field"><span>Mobile number *</span><input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" required placeholder="Your phone number"></label>
+  <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
+  <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery</option></select></label>
+  <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
+  <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Send order</button></div>
+ </form>
+</div>
+<script>
+const products = [
+ {name:"Steamed Momo",price:80,cat:"classic",desc:"Soft, steamed and served hot.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Fried Momo",price:90,cat:"classic",desc:"Golden-fried momo with a crisp bite.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Kurkure Momo",price:100,cat:"classic",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
+ {name:"Jhol Momo",price:100,cat:"classic",desc:"Momos served with flavourful jhol.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Momo",price:110,cat:"special",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Corn Momo",price:120,cat:"special",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Afghani Momo",price:180,cat:"special",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Tandoori Momo",price:180,cat:"special",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chicken Momo",price:180,cat:"special",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chocolate Momo",price:180,cat:"special",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
+ {name:"Spring Roll",price:null,cat:"other",desc:"Crispy spring roll. Price on request.",img:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"}
+];
+let cart={};
+function renderMenu(filter="all"){
+ const grid=document.getElementById("menuGrid");
+ grid.innerHTML=products.filter(p=>filter==="all"||p.cat===filter).map(p=>`
+ <article class="item">
+  <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+  <div class="item-body"><h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="item-bottom"><span class="price">${p.price===null?"Ask price":"₹"+p.price}</span>
+   <button class="add" onclick="${p.price===null?`askPrice()`:`addToCart('${p.name}')`}">${p.price===null?"Enquire":"Add +"}</button></div>
+  </div>
+ </article>`).join("");
+}
+function filterMenu(f,btn){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderMenu(f)}
+function addToCart(name){cart[name]=(cart[name]||0)+1;updateCart()}
+function updateCart(){
+ const entries=Object.entries(cart);document.getElementById("cartCount").textContent=entries.reduce((s,[n,q])=>s+q,0);
+ const lines=document.getElementById("cartLines");
+ if(!entries.length){lines.innerHTML='<div class="empty">Your cart is empty. Add some momos!</div>'}
+ else{lines.innerHTML=entries.map(([name,q])=>{let p=products.find(x=>x.name===name).price;return `<div class="cart-line"><span>${name}<br><b>₹${p*q}</b></span><span class="qty"><button onclick="changeQty('${name}',-1)">−</button> ${q} <button onclick="changeQty('${name}',1)">+</button></span></div>`}).join("")}
+ const total=entries.reduce((s,[n,q])=>s+products.find(p=>p.name===n).price*q,0);document.getElementById("cartTotal").textContent="₹"+total;
+}
+function changeQty(name,d){cart[name]=(cart[name]||0)+d;if(cart[name]<=0)delete cart[name];updateCart()}
+function toggleCart(){document.getElementById("cartPanel").classList.toggle("open")}
+function buildOrderMessage(details={}){
+ const entries=Object.entries(cart);let total=0;
+ let lines=entries.map(([name,q])=>{const p=products.find(x=>x.name===name).price;total+=p*q;return `${name} x ${q} = ₹${p*q}`});
+ return `Hello Bhaph Momo & Foods! I would like to place an order:
+
+${lines.join("\n")}
+
+Total: ₹${total}
+Name: ${details.name||"Not provided"}
+Mobile: ${details.phone||"Not provided"}
+Delivery address: ${details.address||"To be shared"}
+Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${details.notes}`:""}`;
+}
+function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open")}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+function placeWebsiteOrder(event){
+ event.preventDefault();if(!Object.keys(cart).length){alert("Your cart is empty.");closeCheckout();return}
+ const details={name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),payment:document.getElementById("paymentMethod").value,notes:document.getElementById("orderNotes").value.trim()};
+ if(!details.name||!details.phone||!details.address){alert("Please fill in your name, mobile number and delivery address.");return}
+ const url="https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage(details));
+ window.open(url,"_blank");
+}
+function sendOrder(){
+ const entries=Object.entries(cart);if(!entries.length){alert("Please add items to your cart first.");return}
+ window.open("https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage()),"_blank");
+}
+function askPrice(){window.open("https://wa.me/917366811035?text="+encodeURIComponent("Hello, please share the Spring Roll price."),"_blank")}
+renderMenu();updateCart();
+</script>
+</body>
+</html>
