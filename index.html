@@ -126,17 +126,22 @@ function toggleCart(){document.getElementById("cartPanel").classList.toggle("ope
 function buildOrderMessage(details={}){
  const entries=Object.entries(cart);let total=0;
  let lines=entries.map(([name,q])=>{const p=products.find(x=>x.name===name).price;total+=p*q;return `${name} x ${q} = ₹${p*q}`});
+ const km=Number(document.getElementById("deliveryKm")?.value||0);const delivery=km>0?Math.max(30,Math.ceil(km*15)):30;total+=delivery;
  return `Hello Bhaph Momo & Foods! I would like to place an order:
 
 ${lines.join("\n")}
 
+Item subtotal: ₹${total-delivery}
+One-way distance: ${km||"To confirm"} km
+Delivery charge: ₹${delivery}
 Total: ₹${total}
 Name: ${details.name||"Not provided"}
 Mobile: ${details.phone||"Not provided"}
 Delivery address: ${details.address||"To be shared"}
 Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${details.notes}`:""}`;
 }
-function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open");updateDeliveryEstimate()}\nfunction updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const fee=km>0?Math.max(30,Math.ceil(km*15)):30;const rider=km>0?Math.ceil(km*12):0;const shop=km>0?Math.max(0,fee-rider):0;const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?`Delivery charge: ₹${fee} | Delivery partner estimate: ₹${rider} | Shop share: ₹${shop}`:"Delivery charge: minimum ₹30";updateCart()}
+function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open");updateDeliveryEstimate()}
+function updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const fee=km>0?Math.max(30,Math.ceil(km*15)):30;const rider=km>0?Math.ceil(km*12):0;const shop=km>0?Math.max(0,fee-rider):0;const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?`Delivery charge: ₹${fee} | Delivery partner estimate: ₹${rider} | Shop share: ₹${shop}`:"Delivery charge: minimum ₹30";updateCart()}
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
 const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
@@ -158,10 +163,7 @@ async function placeWebsiteOrder(event){
  }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("WhatsApp is opening, but online order saving failed. Please send the WhatsApp message to confirm your order.");}
  finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
 }
-function sendOrder(){
- const entries=Object.entries(cart);if(!entries.length){alert("Please add items to your cart first.");return}
- window.open("https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage()),"_blank");
-}
+function sendOrder(){openCheckout()}
 function askPrice(){window.open("https://wa.me/917366811035?text="+encodeURIComponent("Hello, please share the Spring Roll price."),"_blank")}
 renderMenu();updateCart();
 </script>
