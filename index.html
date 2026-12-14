@@ -141,7 +141,7 @@ Delivery address: ${details.address||"To be shared"}
 Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${details.notes}`:""}`;
 }
 function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open");updateDeliveryEstimate()}
-function updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const fee=km>0?Math.max(30,Math.ceil(km*15)):30;const rider=km>0?Math.ceil(km*12):0;const shop=km>0?Math.max(0,fee-rider):0;const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?`Delivery charge: ₹${fee} | Delivery partner estimate: ₹${rider} | Shop share: ₹${shop}`:"Delivery charge: minimum ₹30";updateCart()}
+function deliveryBreakdown(km){const fee=Math.max(30,Math.ceil(km*15));const rider=Math.ceil(km*12);const fuel=Math.ceil((2*km/40)*100);return {fee,rider,fuel,net:rider-fuel,shop:Math.max(0,fee-rider)}}\nfunction updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?(()=>{const d=deliveryBreakdown(km);return `Fee ₹${d.fee} • Rider pay ₹${d.rider} • Est. fuel ₹${d.fuel} • Rider after fuel ₹${d.net} • Shop share ₹${d.shop} (40 km/l, assumed petrol ₹100/l)`})():"Delivery charge: minimum ₹30";updateCart()}
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
 const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
@@ -152,12 +152,12 @@ async function placeWebsiteOrder(event){
  const entries=Object.entries(cart);
  const subtotal=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
  const km=Number(document.getElementById("deliveryKm").value);if(!Number.isFinite(km)||km<=0||km>50){alert("Please enter a valid one-way distance between 0.1 and 50 km.");return}
- const delivery_charge=Math.max(30,Math.ceil(km*15));const delivery_boy_pay=Math.ceil(km*12);const total=subtotal+delivery_charge;
+ const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=delivery.rider;const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage(details));
  const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
   window.open(url,"_blank");alert("Order saved! WhatsApp is opening so you can send it to the shop.");
  }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("WhatsApp is opening, but online order saving failed. Please send the WhatsApp message to confirm your order.");}
