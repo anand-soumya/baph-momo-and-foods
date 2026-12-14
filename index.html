@@ -155,11 +155,12 @@ async function placeWebsiteOrder(event){
  const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=delivery.rider;const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage(details));
+ const whatsappTab=window.open("about:blank","_blank");
  const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
-  window.open(url,"_blank");alert("Order saved! WhatsApp is opening so you can send it to the shop.");
+  if(whatsappTab){whatsappTab.location.href=url}else{alert("Order saved. Please open WhatsApp to notify the shop: "+url)}alert("Order saved! WhatsApp is opening so you can send it to the shop.");
  }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("WhatsApp is opening, but online order saving failed. Please send the WhatsApp message to confirm your order.");}
  finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
 }
