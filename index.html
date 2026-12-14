@@ -141,7 +141,8 @@ Delivery address: ${details.address||"To be shared"}
 Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${details.notes}`:""}`;
 }
 function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open");updateDeliveryEstimate()}
-function deliveryBreakdown(km){const fee=Math.max(30,Math.ceil(km*15));const rider=Math.ceil(km*12);const fuel=Math.ceil((2*km/40)*100);return {fee,rider,fuel,net:rider-fuel,shop:Math.max(0,fee-rider)}}\nfunction updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?(()=>{const d=deliveryBreakdown(km);return `Fee ₹${d.fee} • Rider pay ₹${d.rider} • Est. fuel ₹${d.fuel} • Rider after fuel ₹${d.net} • Shop share ₹${d.shop} (40 km/l, assumed petrol ₹100/l)`})():"Delivery charge: minimum ₹30";updateCart()}
+function deliveryBreakdown(km){const fee=Math.max(30,Math.ceil(km*15));const rider=Math.ceil(km*12);const fuel=Math.ceil((2*km/40)*100);return {fee,rider,fuel,net:rider-fuel,shop:Math.max(0,fee-rider)}}
+function updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?(()=>{const d=deliveryBreakdown(km);return `Fee ₹${d.fee} • Rider pay ₹${d.rider} • Est. fuel ₹${d.fuel} • Rider after fuel ₹${d.net} • Shop share ₹${d.shop} (40 km/l, assumed petrol ₹100/l)`})():"Delivery charge: minimum ₹30";updateCart()}
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
 const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
