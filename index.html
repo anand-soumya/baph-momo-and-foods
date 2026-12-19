@@ -178,8 +178,7 @@ footer .brand{margin-bottom:10px}footer a{font-weight:800;text-decoration:none}f
   <label class="field"><span>Mobile number *</span><input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" required placeholder="Your phone number"></label>
   <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
   <label class="field"><span><input id="ranchiOnly" type="checkbox" required> I confirm my delivery address is within Ranchi city.</span></label>
-  <div class="field"><span>Delivery location *</span><button type="button" class="checkout-secondary" id="locateButton" onclick="calculateDeliveryFromGPS()">📍 Use My Current Location</button><input id="deliveryKm" type="hidden"><small id="locationStatus" style="display:block;color:#796b63;margin-top:8px">Allow location access to calculate road distance and delivery charge automatically.</small></div>
-  <div id="deliveryEstimate" class="notice">Ranchi city delivery: ₹35–₹70. Share your location to calculate the exact charge.</div>
+  <div class="notice">Delivery is available within Ranchi city. No GPS permission is needed. Delivery charge will be confirmed by the shop on Instagram DM after checking your address.</div>
   <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Pay after confirmation">Pay after confirmation</option><option value="Cash on Delivery">Cash on Delivery</option></select></label>
   <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
   <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Continue to Instagram</button></div>
@@ -323,14 +322,13 @@ async function placeWebsiteOrder(event){
  if(deliveryLocation.km===null||!deliveryLocation.lat||!deliveryLocation.lon){alert("Please use GPS location first so we can calculate the road distance and delivery charge.");return}
  const entries=Object.entries(cart);
  const subtotal=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
- const km=deliveryLocation.km;if(!Number.isFinite(km)||km<=0){alert("Please share your current GPS location first.");return}
- const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=0;const total=subtotal+delivery_charge;
+ const km=null;const delivery_charge=0;const delivery_boy_pay=0;const total=subtotal;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://www.instagram.com/bhaphmomo/";
  const instagramTab=window.open("about:blank","_blank");
  const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:["Delivery charge to be confirmed by shop",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
   if(instagramTab){instagramTab.location.href=url}else{alert("Order saved. Please open Instagram to notify the shop: "+url)}alert("Order saved! Instagram is opening. Send your order details by DM to @bhaphmomo.");
  }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("Instagram is opening, but online order saving failed. Please send your order details by DM to @bhaphmomo.");}
