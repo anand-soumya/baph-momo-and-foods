@@ -46,16 +46,18 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
  <div class="section-head"><div><h2>Our Menu</h2><p>Choose your favourites and add them to your cart.</p></div></div>
  <div class="filters">
   <button class="filter active" onclick="filterMenu('all',this)">All</button>
-  <button class="filter" onclick="filterMenu('classic',this)">Classic</button>
-  <button class="filter" onclick="filterMenu('special',this)">Special</button>
-  <button class="filter" onclick="filterMenu('other',this)">Other</button>
+  <button class="filter" onclick="filterMenu('momo',this)">Momo Special</button>
+  <button class="filter" onclick="filterMenu('burger',this)">Burger Corner</button>
+  <button class="filter" onclick="filterMenu('sandwich',this)">Sandwich Corner</button>
+  <button class="filter" onclick="filterMenu('chinese',this)">Chinese Corner</button>
+  <button class="filter" onclick="filterMenu('rolls',this)">Rolls &amp; Wraps</button>
  </div>
  <div class="grid" id="menuGrid"></div>
  <div class="notice">Prices shown are the current menu prices. Spring Roll price is available on request. Please confirm availability while ordering.</div>
 </section>
 <section class="about" id="about">
  <div class="wrap about-grid">
-  <div><div class="eyebrow">Our food, your mood</div><h2>Street-food flavour, made fresh.</h2><p>Welcome to Bhaph Momo & Foods. Find your favourite momo styles in one place. Browse the menu, add items to your cart and send your order directly on WhatsApp.</p></div>
+  <div><div class="eyebrow">Our food, your mood</div><h2>Street-food flavour, made fresh.</h2><p>Welcome to Bhaph Momo & Foods. Find your favourite street-food items in one place. Browse the menu, add priced items to your cart and send your order request through Instagram DM.</p></div>
   <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1000&q=85" alt="Fresh momos served with dipping sauce">
  </div>
 </section>
@@ -63,43 +65,55 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
 <footer id="contact">
  <div class="brand">BHAPH <span>MOMO & FOODS</span></div>
  <p>Ranchi, Jharkhand</p>
- <p>Call / WhatsApp: <a style="color:#ffb77f" href="https://wa.me/917366811035">+91 73668 11035</a></p>
+ <p>Order on Instagram: <a style="color:#ffb77f" href="https://www.instagram.com/bhaphmomo/" target="_blank" rel="noopener">@bhaphmomo</a></p>
  <p>Fresh street food • Made for momo lovers</p>
 </footer>
 <aside class="cart-panel" id="cartPanel">
  <div class="cart-head"><h3>Your Cart</h3><button class="close" onclick="toggleCart()">Close</button></div>
  <div id="cartLines"></div>
  <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
- <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Quick WhatsApp</button></div>
+ <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Order on Instagram DM</button></div>
 </aside>
 <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
  <form class="checkout-box" onsubmit="placeWebsiteOrder(event)">
   <h3 id="checkoutTitle">Complete your order</h3>
-  <p class="sub">Enter your details. Your order will be prepared as a WhatsApp message for the shop.</p>
+  <p class="sub">Enter your details. Your order request will be prepared for Instagram DM.</p>
   <label class="field"><span>Full name *</span><input id="customerName" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
   <label class="field"><span>Mobile number *</span><input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" required placeholder="Your phone number"></label>
   <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
   <label class="field"><span>Distance from shop (km) *</span><input id="deliveryKm" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" required placeholder="Example: 3.5" oninput="updateDeliveryEstimate()"><small style="color:#796b63">Enter one-way road distance. Shop will confirm it before accepting.</small></label>
   <div id="deliveryEstimate" class="notice">Delivery charge: minimum ₹30</div>
-  <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery</option></select></label>
+  <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Pay after confirmation">Pay after confirmation</option><option value="Cash on Delivery">Cash on Delivery</option></select></label>
   <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
-  <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Send order</button></div>
+  <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Continue to Instagram</button></div>
  </form>
 </div>
 <script>
 const products = [
- {name:"Steamed Momo",price:80,cat:"classic",desc:"Soft, steamed and served hot.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Fried Momo",price:90,cat:"classic",desc:"Golden-fried momo with a crisp bite.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
- {name:"Kurkure Momo",price:100,cat:"classic",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
- {name:"Jhol Momo",price:100,cat:"classic",desc:"Momos served with flavourful jhol.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Momo",price:110,cat:"special",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Corn Momo",price:120,cat:"special",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
- {name:"Afghani Momo",price:180,cat:"special",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Tandoori Momo",price:180,cat:"special",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
- {name:"Chicken Momo",price:180,cat:"special",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
- {name:"Chocolate Momo",price:180,cat:"special",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
- {name:"Spring Roll",price:null,cat:"other",desc:"Crispy spring roll. Price on request.",img:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"}
-];
+ {name:"Steamed Momo",price:80,cat:"momo",desc:"Soft, steamed and served hot.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Jhol Momo",price:100,cat:"momo",desc:"Momos served with flavourful jhol.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Fried Momo",price:90,cat:"momo",desc:"Golden-fried momo with a crisp bite.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Kurkure Momo",price:100,cat:"momo",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Momo",price:110,cat:"momo",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Corn Momo",price:120,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Afghani Momo",price:180,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Tandoori Momo",price:180,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chicken Momo",price:180,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chocolate Momo",price:180,cat:"momo",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
+ {name:"Classic Veg Burger",price:null,cat:"burger",desc:"Classic street-style veg burger.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Burger",price:null,cat:"burger",desc:"Burger with a cheesy twist.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
+ {name:"Crispy Aloo Burger",price:null,cat:"burger",desc:"Crispy potato patty burger.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Burger",price:null,cat:"burger",desc:"Paneer burger with street-food flavour.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80"},
+ {name:"Veg Sandwich",price:null,cat:"sandwich",desc:"Fresh vegetable sandwich.",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Sandwich",price:null,cat:"sandwich",desc:"Cheese sandwich, made fresh.",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Chowmein",price:null,cat:"chinese",desc:"Street-style chowmein with paneer.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Chilli",price:null,cat:"chinese",desc:"Paneer tossed in a spicy Indo-Chinese sauce.",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"},
+ {name:"Veg Manchurian",price:null,cat:"chinese",desc:"Veg Manchurian in a flavourful sauce.",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"},
+ {name:"Veg Roll",price:null,cat:"rolls",desc:"A tasty vegetable roll.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
+ {name:"Paneer Roll",price:null,cat:"rolls",desc:"Paneer-filled roll.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Roll",price:null,cat:"rolls",desc:"Cheesy roll, served hot.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
+ {name:"Spring Roll",price:null,cat:"rolls",desc:"Crispy spring roll.",img:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"}
+]
 let cart={};
 function renderMenu(filter="all"){
  const grid=document.getElementById("menuGrid");
@@ -107,8 +121,8 @@ function renderMenu(filter="all"){
  <article class="item">
   <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
   <div class="item-body"><h3>${p.name}</h3><p>${p.desc}</p>
-   <div class="item-bottom"><span class="price">${p.price===null?"Ask price":"₹"+p.price}</span>
-   <button class="add" onclick="${p.price===null?`askPrice()`:`addToCart('${p.name}')`}">${p.price===null?"Enquire":"Add +"}</button></div>
+   <div class="item-bottom"><span class="price">${p.price===null?"DM for price":"₹"+p.price}</span>
+   <button class="add" onclick="${p.price===null?`askPrice('${p.name}')`:`addToCart('${p.name}')`}">${p.price===null?"Ask on Insta":"Add +"}</button></div>
   </div>
  </article>`).join("");
 }
@@ -155,18 +169,18 @@ async function placeWebsiteOrder(event){
  const km=Number(document.getElementById("deliveryKm").value);if(!Number.isFinite(km)||km<=0||km>50){alert("Please enter a valid one-way distance between 0.1 and 50 km.");return}
  const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=delivery.rider;const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
- const url="https://wa.me/917366811035?text="+encodeURIComponent(buildOrderMessage(details));
- const whatsappTab=window.open("about:blank","_blank");
+ const url="https://www.instagram.com/bhaphmomo/";
+ const instagramTab=window.open("about:blank","_blank");
  const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
-  if(whatsappTab){whatsappTab.location.href=url}else{alert("Order saved. Please open WhatsApp to notify the shop: "+url)}alert("Order saved! WhatsApp is opening so you can send it to the shop.");
- }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("WhatsApp is opening, but online order saving failed. Please send the WhatsApp message to confirm your order.");}
+  if(instagramTab){instagramTab.location.href=url}else{alert("Order saved. Please open Instagram to notify the shop: "+url)}alert("Order saved! Instagram is opening. Send your order details by DM to @bhaphmomo.");
+ }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("Instagram is opening, but online order saving failed. Please send your order details by DM to @bhaphmomo.");}
  finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
 }
 function sendOrder(){openCheckout()}
-function askPrice(){window.open("https://wa.me/917366811035?text="+encodeURIComponent("Hello, please share the Spring Roll price."),"_blank")}
+function askPrice(item="Spring Roll"){window.open("https://www.instagram.com/bhaphmomo/","_blank","noopener");alert("Please send us an Instagram DM asking the price of "+item+".")}
 renderMenu();updateCart();
 </script>
 </body>
