@@ -83,7 +83,7 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
   <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
   <label class="field"><span><input id="ranchiOnly" type="checkbox" required> I confirm my delivery address is within Ranchi city.</span></label>
   <div class="field"><span>Delivery location *</span><button type="button" class="checkout-secondary" id="locateButton" onclick="calculateDeliveryFromGPS()">📍 Use My Current Location</button><input id="deliveryKm" type="hidden"><small id="locationStatus" style="display:block;color:#796b63;margin-top:8px">Allow location access to calculate road distance and delivery charge automatically.</small></div>
-  <div id="deliveryEstimate" class="notice">Ranchi city delivery: ₹40–₹70. Share your location to calculate the exact charge.</div>
+  <div id="deliveryEstimate" class="notice">Ranchi city delivery: ₹35–₹70. Share your location to calculate the exact charge.</div>
   <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Pay after confirmation">Pay after confirmation</option><option value="Cash on Delivery">Cash on Delivery</option></select></label>
   <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
   <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Continue to Instagram</button></div>
@@ -169,7 +169,7 @@ function getShopLocation(){
  return shopLocationPromise;
 }
 function deliveryBreakdown(km){
- const fee=km<=5?40:km<=8?50:km<=10?60:70;
+ const fee=km<=5?35:km<=8?50:km<=10?60:70;
  return {fee};
 }
 async function calculateDeliveryFromGPS(){
