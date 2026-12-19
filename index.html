@@ -222,7 +222,7 @@ async function placeWebsiteOrder(event){
  const entries=Object.entries(cart);
  const subtotal=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
  const km=deliveryLocation.km;if(!Number.isFinite(km)||km<=0){alert("Please share your current GPS location first.");return}
- const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=delivery.rider;const total=subtotal+delivery_charge;
+ const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=0;const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://www.instagram.com/bhaphmomo/";
  const instagramTab=window.open("about:blank","_blank");
