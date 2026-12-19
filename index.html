@@ -82,8 +82,8 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
   <label class="field"><span>Mobile number *</span><input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" required placeholder="Your phone number"></label>
   <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
   <label class="field"><span><input id="ranchiOnly" type="checkbox" required> I confirm my delivery address is within Ranchi city.</span></label>
-  <label class="field"><span>Distance from shop (km) *</span><input id="deliveryKm" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" required placeholder="Example: 3.5" oninput="updateDeliveryEstimate()"><small style="color:#796b63">Enter one-way road distance. Shop will confirm it before accepting.</small></label>
-  <div id="deliveryEstimate" class="notice">Ranchi city delivery: ₹30–₹70 (based on distance)</div>
+  <div class="field"><span>Delivery location *</span><button type="button" class="checkout-secondary" id="locateButton" onclick="calculateDeliveryFromGPS()">📍 Use My Current Location</button><input id="deliveryKm" type="hidden"><small id="locationStatus" style="display:block;color:#796b63;margin-top:8px">Allow location access to calculate road distance and delivery charge automatically.</small></div>
+  <div id="deliveryEstimate" class="notice">Ranchi city delivery: ₹40–₹70. Share your location to calculate the exact charge.</div>
   <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Pay after confirmation">Pay after confirmation</option><option value="Cash on Delivery">Cash on Delivery</option></select></label>
   <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
   <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Continue to Instagram</button></div>
@@ -96,7 +96,7 @@ const products = [
  {name:"Fried Momo",price:90,cat:"momo",desc:"Golden-fried momo with a crisp bite.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
  {name:"Kurkure Momo",price:150,cat:"momo",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
  {name:"Paneer Momo",price:100,cat:"momo",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Corn Momo",price:120,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cheese Corn Momo",price:null,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
  {name:"Afghani Momo",price:150,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
  {name:"Tandoori Momo",price:150,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
  {name:"Chicken Momo",price:120,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
@@ -134,14 +134,14 @@ function updateCart(){
  const lines=document.getElementById("cartLines");
  if(!entries.length){lines.innerHTML='<div class="empty">Your cart is empty. Add some momos!</div>'}
  else{lines.innerHTML=entries.map(([name,q])=>{let p=products.find(x=>x.name===name).price;return `<div class="cart-line"><span>${name}<br><b>₹${p*q}</b></span><span class="qty"><button onclick="changeQty('${name}',-1)">−</button> ${q} <button onclick="changeQty('${name}',1)">+</button></span></div>`}).join("")}
- const subtotal=entries.reduce((s,[n,q])=>s+products.find(p=>p.name===n).price*q,0);const km=Number(document.getElementById("deliveryKm")?.value||0);const delivery=km>0?Math.min(70,Math.max(30,Math.ceil(km*15))):30;document.getElementById("cartTotal").textContent="₹"+(subtotal+delivery);
+ const subtotal=entries.reduce((s,[n,q])=>s+products.find(p=>p.name===n).price*q,0);const delivery=deliveryLocation.fee||0;document.getElementById("cartTotal").textContent="₹"+(subtotal+delivery);
 }
 function changeQty(name,d){cart[name]=(cart[name]||0)+d;if(cart[name]<=0)delete cart[name];updateCart()}
 function toggleCart(){document.getElementById("cartPanel").classList.toggle("open")}
 function buildOrderMessage(details={}){
  const entries=Object.entries(cart);let total=0;
  let lines=entries.map(([name,q])=>{const p=products.find(x=>x.name===name).price;total+=p*q;return `${name} x ${q} = ₹${p*q}`});
- const km=Number(document.getElementById("deliveryKm")?.value||0);const delivery=km>0?Math.max(30,Math.ceil(km*15)):30;total+=delivery;
+ const km=deliveryLocation.km||0;const delivery=deliveryLocation.fee||0;total+=delivery;
  return `Hello Bhaph Momo & Foods! I would like to place an order:
 
 ${lines.join("\n")}
@@ -156,8 +156,60 @@ Delivery address: ${details.address||"To be shared"}
 Payment: ${details.payment||"To be confirmed"}${details.notes?`\nNotes: ${details.notes}`:""}`;
 }
 function openCheckout(){if(!Object.keys(cart).length){alert("Please add items to your cart first.");return}document.getElementById("checkoutModal").classList.add("open");updateDeliveryEstimate()}
-function deliveryBreakdown(km){const fee=Math.max(30,Math.ceil(km*15));const rider=Math.ceil(km*12);const fuel=Math.ceil((2*km/40)*100);return {fee,rider,fuel,net:rider-fuel,shop:Math.max(0,fee-rider)}}
-function updateDeliveryEstimate(){const km=Number(document.getElementById("deliveryKm")?.value||0);const el=document.getElementById("deliveryEstimate");if(el)el.textContent=km>0?(()=>{const d=deliveryBreakdown(km);return `Fee ₹${d.fee} • Rider pay ₹${d.rider} • Est. fuel ₹${d.fuel} • Rider after fuel ₹${d.net} • Shop share ₹${d.shop} (40 km/l, assumed petrol ₹100/l)`})():"Ranchi city delivery: ₹30–₹70 (based on distance)";updateCart()}
+const SHOP_LOCATION_QUERY="Gauri Shankar Nagar, near Arsh Heights, North Office Para, Doranda, Ranchi, Jharkhand 834002, India";
+let shopLocationPromise=null;
+let deliveryLocation={km:null,fee:0,lat:null,lon:null,address:""};
+function getShopLocation(){
+ if(!shopLocationPromise){
+  shopLocationPromise=fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(SHOP_LOCATION_QUERY))
+   .then(r=>{if(!r.ok)throw new Error("Shop area lookup failed");return r.json()})
+   .then(rows=>{if(!rows.length)throw new Error("Shop area could not be located");return {lat:Number(rows[0].lat),lon:Number(rows[0].lon),label:rows[0].display_name}})
+   .catch(e=>{shopLocationPromise=null;throw e});
+ }
+ return shopLocationPromise;
+}
+function deliveryBreakdown(km){
+ const fee=km<=5?40:km<=8?50:km<=10?60:70;
+ return {fee};
+}
+async function calculateDeliveryFromGPS(){
+ const btn=document.getElementById("locateButton"),status=document.getElementById("locationStatus"),estimate=document.getElementById("deliveryEstimate");
+ if(!navigator.geolocation){status.textContent="This browser does not support GPS location.";return}
+ if(!window.isSecureContext){status.textContent="GPS requires a secure HTTPS website.";return}
+ btn.disabled=true;btn.textContent="Finding your location…";status.textContent="Please allow location access. Calculating road distance…";
+ try{
+  const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:20000,maximumAge:60000}));
+  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  const reverse=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon+"&zoom=10&addressdetails=1");
+  if(!reverse.ok)throw new Error("Could not verify your city. Please try again.");
+  const geo=await reverse.json(),a=geo.address||{};
+  const cityText=[a.city,a.town,a.municipality,a.county,a.state_district,geo.display_name].filter(Boolean).join(" ").toLowerCase();
+  if(!cityText.includes("ranchi"))throw new Error("Delivery is currently available only within Ranchi city. Your location could not be verified as Ranchi.");
+  const shop=await getShopLocation();
+  const routeResponse=await fetch("https://router.project-osrm.org/route/v1/driving/"+shop.lon+","+shop.lat+";"+lon+","+lat+"?overview=false");
+  if(!routeResponse.ok)throw new Error("Road distance service is unavailable. Please try again.");
+  const route=await routeResponse.json();
+  if(route.code!=="Ok"||!route.routes?.length)throw new Error("A road route could not be found for this location.");
+  const km=route.routes[0].distance/1000,fee=deliveryBreakdown(km).fee;
+  deliveryLocation={km,fee,lat,lon,address:geo.display_name||""};
+  document.getElementById("deliveryKm").value=km.toFixed(2);
+  document.getElementById("ranchiOnly").checked=true;
+  status.textContent="Location verified in Ranchi • "+(geo.display_name||"GPS location");
+  estimate.textContent="Road distance: "+km.toFixed(2)+" km • Delivery charge: ₹"+fee+" (maximum ₹70). Shop pin is approximate around Gauri Shankar Nagar.";
+  updateCart();
+ }catch(error){
+  status.textContent=error.message||"Could not calculate delivery. Please retry or contact the shop.";
+  deliveryLocation={km:null,fee:0,lat:null,lon:null,address:""};
+  document.getElementById("deliveryKm").value="";
+  estimate.textContent="Delivery charge could not be calculated. Please retry GPS location.";
+  updateCart();
+ }finally{btn.disabled=false;btn.textContent="📍 Use My Current Location"}
+}
+function updateDeliveryEstimate(){
+ const el=document.getElementById("deliveryEstimate");
+ if(el)el.textContent=deliveryLocation.km!==null?"Road distance: "+deliveryLocation.km.toFixed(2)+" km • Delivery charge: ₹"+deliveryLocation.fee:"Ranchi city delivery: ₹40–₹70. Share your location to calculate the exact charge.";
+ updateCart();
+}
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
 const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
@@ -166,9 +218,10 @@ async function placeWebsiteOrder(event){
  const details={name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),payment:document.getElementById("paymentMethod").value,notes:document.getElementById("orderNotes").value.trim()};
  if(!details.name||!details.phone||!details.address){alert("Please fill in your name, mobile number and delivery address.");return}
  if(!document.getElementById("ranchiOnly").checked){alert("Delivery is currently available only within Ranchi city.");return}
+ if(deliveryLocation.km===null||!deliveryLocation.lat||!deliveryLocation.lon){alert("Please use GPS location first so we can calculate the road distance and delivery charge.");return}
  const entries=Object.entries(cart);
  const subtotal=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
- const km=Number(document.getElementById("deliveryKm").value);if(!Number.isFinite(km)||km<=0||km>50){alert("Please enter a valid one-way distance between 0.1 and 50 km.");return}
+ const km=deliveryLocation.km;if(!Number.isFinite(km)||km<=0){alert("Please share your current GPS location first.");return}
  const delivery=deliveryBreakdown(km);const delivery_charge=delivery.fee;const delivery_boy_pay=delivery.rider;const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://www.instagram.com/bhaphmomo/";
