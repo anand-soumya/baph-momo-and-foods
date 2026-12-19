@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#24130f">
+<meta name="theme-color" content="#21100d">\n<meta name="description" content="Explore momos, burgers, sandwiches, Chinese favourites and rolls at Bhaph Momo & Foods. Ranchi city delivery. Order through Instagram DM.">
 <title>Bhaph Momo & Foods | Fresh Street Food</title>
 <style>
 :root{--ink:#24130f;--cream:#fff8ef;--orange:#f07832;--red:#b93624;--muted:#796b63;--line:#eaded2;--green:#24734b}
@@ -25,10 +25,42 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
 .checkout-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.checkout-secondary{width:100%;border:1px solid var(--line);background:#fff8ef;color:var(--ink);font-weight:800;padding:13px;border-radius:10px;cursor:pointer}.checkout-modal{position:fixed;inset:0;background:#160d0bd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.checkout-modal.open{display:flex}.checkout-box{width:min(480px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 18px 60px #0005}.checkout-box h3{margin:0 0 6px}.checkout-box .sub{color:var(--muted);font-size:13px;margin:0 0 17px}.field{display:block;margin:12px 0}.field span{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}.field textarea{min-height:75px;resize:vertical}.form-buttons{display:flex;gap:9px;margin-top:16px}.form-buttons button{flex:1}.confirm-order{border:0;background:var(--green);color:white;font-weight:800;padding:13px;border-radius:10px;cursor:pointer}.cancel-order{border:1px solid var(--line);background:#fff8ef;padding:13px;border-radius:10px;cursor:pointer}@media(max-width:460px){.checkout-actions{grid-template-columns:1fr}}
 @media(max-width:760px){.nav a{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:52px 5%}.about-grid{grid-template-columns:1fr}.item img{height:135px}}
 @media(max-width:460px){.grid{grid-template-columns:1fr 1fr;gap:10px}.item img{height:115px}.item-body{padding:11px}.item h3{font-size:15px}.item p{font-size:12px}.add{padding:8px 9px;font-size:12px}.price{font-size:16px}.brand{font-size:17px}}
+
+/* Premium street-food storefront polish */
+:root{--ink:#21100d;--cream:#fff9f2;--orange:#ff8a3d;--red:#c63b27;--muted:#75645b;--line:#f0dfd0;--green:#176b45}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream)}
+header{padding:13px max(5%,calc((100% - 1180px)/2));background:rgba(33,16,13,.97);backdrop-filter:blur(14px);box-shadow:0 8px 28px #17090630}
+.brand{font-size:19px;letter-spacing:.7px}.brand:before{content:"🥟";margin-right:8px}
+.nav a{font-weight:650;opacity:.88;transition:.2s}.nav a:hover{color:#ffad6c;opacity:1}
+.cart-pill,.cta,.add,.checkout,.confirm-order{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.cart-pill:hover,.cta:hover,.add:hover,.checkout:hover,.confirm-order:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 8px 20px #f0783230}
+.hero{position:relative;isolation:isolate;min-height:440px;display:flex;align-items:center;padding:78px 5%;background-image:linear-gradient(90deg,rgba(25,10,7,.94) 0%,rgba(39,17,11,.78) 48%,rgba(39,17,11,.25) 100%),url('https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1800&q=90');background-position:center;background-size:cover}
+.hero:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--cream))}
+.hero-inner{width:100%;max-width:1180px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ffb77f55;border-radius:999px;background:#fff1e20d;color:#ffc18f;letter-spacing:1.7px}
+h1{font-size:clamp(42px,6.5vw,76px);letter-spacing:-2.5px;line-height:.99;max-width:700px;text-wrap:balance;text-shadow:0 4px 25px #0005}
+.hero p{font-size:17px;max-width:510px;color:#f8e9dd}.cta{border-radius:999px;padding:15px 24px;box-shadow:0 8px 24px #f0783230}
+.wrap{max-width:1180px;padding:58px 5%}.section-head{margin-bottom:25px}.section-head h2,.about h2{font-size:clamp(27px,3vw,36px);letter-spacing:-.8px}.section-head p{font-size:14px}
+.filters{gap:9px}.filter{font-weight:700;padding:10px 15px;border-radius:999px;transition:.2s}.filter:hover{border-color:var(--orange)}.filter.active{background:var(--ink);border-color:var(--ink);box-shadow:0 5px 14px #21100d20}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.item{border-radius:19px;border-color:#efdfd2;box-shadow:0 5px 18px #4b28100a;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.item:hover{transform:translateY(-5px);border-color:#f3b17e;box-shadow:0 16px 34px #4b281018}
+.item img{height:180px;transition:transform .35s ease}.item:hover img{transform:scale(1.035)}
+.item-body{padding:16px;gap:10px}.item h3{font-size:17px;letter-spacing:-.2px}.item p{min-height:38px}.price{color:#9e321e}.add{border-radius:999px;padding:10px 15px}
+.notice{border-radius:14px;line-height:1.55}
+.about{background:linear-gradient(135deg,#f7e9dc,#fff5e9)}.about-grid{gap:48px}.about-grid img{height:330px;box-shadow:0 18px 40px #48251620}
+footer{padding:42px 5%;background:radial-gradient(ellipse at top,#4a2419,var(--ink) 70%)}
+footer .brand{margin-bottom:10px}footer a{font-weight:800;text-decoration:none}footer a:hover{text-decoration:underline}
+.cart-panel{border-radius:22px;box-shadow:0 18px 60px #21100d35}.checkout-box{border-radius:22px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid #ff8a3d30;border-color:var(--orange)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero{min-height:390px;padding:62px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{gap:24px}.about-grid img{height:250px}}
+@media(max-width:460px){header{padding:12px 4%}.brand{font-size:15px}.brand:before{margin-right:4px}.cart-pill{padding:9px 11px;font-size:12px}.hero{min-height:360px;padding:52px 5%}.hero h1{letter-spacing:-1.5px}.hero p{font-size:15px}.wrap{padding:42px 4%}.grid{gap:10px}.item img{height:125px}.item-body{padding:11px}.item h3{font-size:14px}.item p{font-size:11px;min-height:42px}.add{padding:8px 10px;font-size:11px}.price{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
+<div class="topline" style="background:#ff8a3d;color:#24130f;text-align:center;padding:8px 12px;font-size:12px;font-weight:850;letter-spacing:.5px">RANCHI CITY DELIVERY <span style="padding:0 7px">•</span> ORDER FRESH FAVOURITES ON INSTAGRAM DM</div>\n<header>
   <div class="brand">BHAPH <span>MOMO & FOODS</span></div>
   <nav class="nav"><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <button class="cart-pill" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
@@ -38,7 +70,7 @@ footer{background:var(--ink);color:#f7e9dd;padding:30px 5%;text-align:center}foo
   <div class="eyebrow">Fresh • Hot • Street Food</div>
   <h1>Cravings meet their momo match.</h1>
   <p>Steamed, fried, crispy and saucy favourites — freshly prepared for your momo moments.</p>
-  <a class="cta" href="#menu">Explore Menu</a>
+  <a class="cta" href="#menu">Explore Menu&nbsp; ↓</a>
  </div>
 </section>
 <main>
@@ -207,7 +239,7 @@ async function calculateDeliveryFromGPS(){
 }
 function updateDeliveryEstimate(){
  const el=document.getElementById("deliveryEstimate");
- if(el)el.textContent=deliveryLocation.km!==null?"Road distance: "+deliveryLocation.km.toFixed(2)+" km • Delivery charge: ₹"+deliveryLocation.fee:"Ranchi city delivery: ₹40–₹70. Share your location to calculate the exact charge.";
+ if(el)el.textContent=deliveryLocation.km!==null?"Road distance: "+deliveryLocation.km.toFixed(2)+" km • Delivery charge: ₹"+deliveryLocation.fee:"Ranchi city delivery: ₹35–₹70. Share your location to calculate the exact charge.";
  updateCart();
 }
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
