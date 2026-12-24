@@ -192,7 +192,7 @@ footer p{color:#c8b9ac!important}
   <button class="filter" onclick="filterMenu('rolls',this)">Rolls &amp; Wraps</button>
  </div>
  <div class="grid" id="menuGrid"></div>
- <div class="notice">Prices shown are the current menu prices. Spring Roll price is available on request. Please confirm availability while ordering.</div>
+ <div class="notice">Menu prices are shown on each item. For items marked “DM for price”, please message us on Instagram. Delivery charge is calculated from road distance when GPS is available; otherwise the shop will confirm it before accepting the order.</div>
 </section>
 <section class="about" id="about">
  <div class="wrap about-grid">
@@ -322,7 +322,7 @@ function deliveryBreakdown(km){
 }
 async function calculateDeliveryFromGPS(){
  const btn=document.getElementById("locateButton"),status=document.getElementById("locationStatus"),estimate=document.getElementById("deliveryEstimate");
- if(!navigator.geolocation){status.textContent="This browser does not support GPS location.";return}
+ if(!navigator.geolocation){status.textContent="This browser does not support GPS location. You can still continue; the shop will confirm delivery charge.";return}
  if(!window.isSecureContext){status.textContent="GPS requires a secure HTTPS website.";return}
  btn.disabled=true;btn.textContent="Finding your location…";status.textContent="Please allow location access. Calculating road distance…";
  try{
@@ -368,27 +368,37 @@ function closeCheckout(){document.getElementById("checkoutModal").classList.remo
 const SUPABASE_URL="https://jfospjrsycaobfzwmiaf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA";
 async function placeWebsiteOrder(event){
- event.preventDefault();if(!Object.keys(cart).length){alert("Your cart is empty.");closeCheckout();return}
+ event.preventDefault();
+ if(!Object.keys(cart).length){alert("Your cart is empty.");closeCheckout();return}
  const details={name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),payment:document.getElementById("paymentMethod").value,notes:document.getElementById("orderNotes").value.trim()};
  if(!details.name||!details.phone||!details.address){alert("Please fill in your name, mobile number and delivery address.");return}
  if(!document.getElementById("ranchiOnly").checked){alert("Delivery is currently available only within Ranchi city.");return}
- if(deliveryLocation.km===null||!deliveryLocation.lat||!deliveryLocation.lon){alert("Please use GPS location first so we can calculate the road distance and delivery charge.");return}
  const entries=Object.entries(cart);
  const subtotal=entries.reduce((sum,[name,qty])=>sum+products.find(p=>p.name===name).price*qty,0);
- const km=null;const delivery_charge=0;const delivery_boy_pay=0;const total=subtotal;
+ const km=deliveryLocation.km===null?null:Number(deliveryLocation.km.toFixed(2));
+ const delivery_charge=km===null?0:deliveryLocation.fee;
+ const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
  const url="https://www.instagram.com/bhaphmomo/";
  const instagramTab=window.open("about:blank","_blank");
- const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
+ const orderMessage=buildOrderMessage(details);
+ const submitButton=event.submitter;
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="Preparing order..."}
+ let saved=false,saveError="";
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[km===null?"Delivery charge pending shop confirmation":"Road distance calculated by GPS",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
-  if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
-  const orderMessage=buildOrderMessage({...details});
-  try{await navigator.clipboard.writeText(orderMessage)}catch(copyError){console.warn("Clipboard copy unavailable",copyError)}
-  if(instagramTab){instagramTab.location.href=url}else{alert("Please open Instagram and DM @bhaphmomo with your order details.")}
-  alert("Order saved! Your order details have been copied if clipboard permission is available. Open Instagram DM to @bhaphmomo and paste the message.");
- }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("Instagram is opening, but online order saving failed. Please send your order details by DM to @bhaphmomo.");}
- finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay:0,gst_rate:0,gst_amount:0,total,notes:[km===null?"Delivery charge pending shop confirmation":"Road distance calculated by GPS",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  if(!response.ok){const errorText=await response.text();throw new Error(errorText||"Order could not be saved")}
+  saved=true;
+ }catch(error){console.error("Order save error:",error);saveError=error.message||"Online order save failed"}
+ let copied=false;
+ try{await navigator.clipboard.writeText(orderMessage);copied=true}catch(copyError){console.warn("Clipboard copy unavailable",copyError)}
+ if(instagramTab){instagramTab.location.href=url}else{window.open(url,"_blank","noopener")}
+ if(saved){
+  alert((copied?"Order saved and order details copied! ":"Order saved! ")+(km===null?"Delivery charge will be confirmed by the shop. ":"")+"Open Instagram DM to @bhaphmomo and paste your order details.");
+ }else{
+  alert("Instagram is opening. "+(copied?"Your order details have been copied. ":"Please copy your cart details manually. ")+"Online order saving failed; send your order by DM. Error: "+saveError);
+ }
+ if(submitButton){submitButton.disabled=false;submitButton.textContent="Continue to Instagram"}
 }
 function sendOrder(){openCheckout()}
 function askPrice(item="Spring Roll"){window.open("https://www.instagram.com/bhaphmomo/","_blank","noopener");alert("Please send us an Instagram DM asking the price of "+item+".")}
