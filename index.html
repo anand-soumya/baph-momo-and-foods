@@ -229,7 +229,7 @@ footer p{color:#c8b9ac!important}
  <div id="cartLines"></div>
  <div class="total"><span>Items + delivery</span><span id="cartTotal">₹0</span></div>
  <p id="cartDeliveryNote" class="sub" style="font-size:12px;color:#b7aaa0;margin:0 0 12px">Delivery charge will be confirmed at checkout.</p>
- <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Order on Instagram DM</button></div>
+ <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Checkout &amp; Instagram DM</button></div>
 </aside>
 <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
  <form class="checkout-box" onsubmit="placeWebsiteOrder(event)">
@@ -389,14 +389,14 @@ async function placeWebsiteOrder(event){
  const delivery_charge=km===null?0:deliveryLocation.fee;
  const total=subtotal+delivery_charge;
  const items=entries.map(([name,quantity])=>{const unit_price=products.find(p=>p.name===name).price;return {name,quantity,unit_price,subtotal:unit_price*quantity}});
- const url="https://www.instagram.com/bhaphmomo/";
+ const url="https://ig.me/m/bhaphmomo";
  const instagramTab=window.open("about:blank","_blank");
  const orderMessage=buildOrderMessage(details);
  const submitButton=event.submitter;
  if(submitButton){submitButton.disabled=true;submitButton.textContent="Preparing order..."}
  let saved=false,saveError="";
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay:0,gst_rate:0,gst_amount:0,total,notes:[km===null?"Delivery charge pending shop confirmation":"Road distance calculated by GPS",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km===null?0:km,delivery_boy_pay:0,gst_rate:0,gst_amount:0,total,notes:[km===null?"Delivery charge pending shop confirmation":"Road distance calculated by GPS",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const errorText=await response.text();throw new Error(errorText||"Order could not be saved")}
   saved=true;
  }catch(error){console.error("Order save error:",error);saveError=error.message||"Online order save failed"}
