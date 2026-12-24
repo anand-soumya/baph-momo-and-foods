@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#21100d">\n<meta name="description" content="Explore momos, burgers, sandwiches, Chinese favourites and rolls at Bhaph Momo & Foods. Ranchi city delivery. Order through Instagram DM.">
+<meta name="theme-color" content="#21100d">
+<meta name="description" content="Explore momos, burgers, sandwiches, Chinese favourites and rolls at Bhaph Momo & Foods. Ranchi city delivery. Order through Instagram DM.">
 <title>Bhaph Momo & Foods | Fresh Street Food</title>
 <style>
 :root{--ink:#24130f;--cream:#fff8ef;--orange:#f07832;--red:#b93624;--muted:#796b63;--line:#eaded2;--green:#24734b}
@@ -158,12 +159,17 @@ footer p{color:#c8b9ac!important}
 .empty{color:#b7aaa0!important}
 .topline{background:#f3a33b!important;color:#17110b!important}
 
+
+.menu-toggle{display:none;border:1px solid #5b453b;background:#21100d;color:#fff;border-radius:9px;padding:9px 11px;font-weight:800}
+@media(max-width:600px){.menu-toggle{display:inline-flex;align-items:center;gap:6px;font-size:11px;min-height:40px}.nav.open{display:flex;position:absolute;top:100%;left:0;right:0;padding:12px 16px;background:#090809;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 24px #0008;z-index:40}.nav.open a{display:block;padding:12px 8px;border-bottom:1px solid #302a2e}}
 </style>
 </head>
 <body>
-<div class="topline" style="background:#ff8a3d;color:#24130f;text-align:center;padding:8px 12px;font-size:12px;font-weight:850;letter-spacing:.5px">RANCHI CITY DELIVERY <span style="padding:0 7px">•</span> ORDER FRESH FAVOURITES ON INSTAGRAM DM</div>\n<header>
+<div class="topline" style="background:#ff8a3d;color:#24130f;text-align:center;padding:8px 12px;font-size:12px;font-weight:850;letter-spacing:.5px">RANCHI CITY DELIVERY <span style="padding:0 7px">•</span> ORDER FRESH FAVOURITES ON INSTAGRAM DM</div>
+<header>
   <div class="brand">BHAPH <span>MOMO & FOODS</span></div>
-  <nav class="nav"><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" onclick="toggleMobileMenu()">☰ Menu</button>
+  <nav class="nav" id="siteNav"><a href="#menu" onclick="closeMobileMenu()">Menu</a><a href="#about" onclick="closeMobileMenu()">About</a><a href="#contact" onclick="closeMobileMenu()">Contact</a></nav>
   <button class="cart-pill" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
 <section class="hero">
@@ -204,7 +210,8 @@ footer p{color:#c8b9ac!important}
 <aside class="cart-panel" id="cartPanel">
  <div class="cart-head"><h3>Your Cart</h3><button class="close" onclick="toggleCart()">Close</button></div>
  <div id="cartLines"></div>
- <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+ <div class="total"><span>Items + delivery</span><span id="cartTotal">₹0</span></div>
+ <p id="cartDeliveryNote" class="sub" style="font-size:12px;color:#b7aaa0;margin:0 0 12px">Delivery charge will be confirmed at checkout.</p>
  <div class="checkout-actions"><button class="checkout" onclick="openCheckout()">Checkout</button><button class="checkout-secondary" onclick="sendOrder()">Order on Instagram DM</button></div>
 </aside>
 <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
@@ -214,9 +221,16 @@ footer p{color:#c8b9ac!important}
   <label class="field"><span>Full name *</span><input id="customerName" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
   <label class="field"><span>Mobile number *</span><input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" required placeholder="Your phone number"></label>
   <label class="field"><span>Delivery address *</span><textarea id="customerAddress" autocomplete="street-address" required maxlength="400" placeholder="House / street / area, landmark, Ranchi"></textarea></label>
+  <div class="field">
+   <span>Delivery distance & charge</span>
+   <button type="button" class="checkout-secondary" id="locateButton" onclick="calculateDeliveryFromGPS()">📍 Use My Current Location</button>
+   <p id="locationStatus" role="status" style="font-size:12px;color:#b7aaa0;margin:8px 0">GPS is optional. Allow location to calculate road distance automatically.</p>
+   <p id="deliveryEstimate" style="font-size:12px;color:#f3c78f;margin:8px 0">Ranchi city delivery: ₹40–₹70. You can continue without GPS; the shop will confirm the charge.</p>
+   <input type="hidden" id="deliveryKm">
+  </div>
   <label class="field"><span><input id="ranchiOnly" type="checkbox" required> I confirm my delivery address is within Ranchi city.</span></label>
-  <div class="notice">Delivery is available within Ranchi city. No GPS permission is needed. Delivery charge will be confirmed by the shop on Instagram DM after checking your address.</div>
-  <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="Pay after confirmation">Pay after confirmation</option><option value="Cash on Delivery">Cash on Delivery</option></select></label>
+  <div class="notice">Delivery is available within Ranchi city only. GPS helps estimate road distance; the shop will confirm the final charge before accepting your order.</div>
+  <label class="field"><span>Payment method</span><select id="paymentMethod"><option value="UPI / QR after order confirmation">UPI / QR after order confirmation</option></select></label>
   <label class="field"><span>Order notes (optional)</span><input id="orderNotes" maxlength="200" placeholder="Any special instructions"></label>
   <div class="form-buttons"><button type="button" class="cancel-order" onclick="closeCheckout()">Back to cart</button><button type="submit" class="confirm-order">Continue to Instagram</button></div>
  </form>
@@ -229,9 +243,9 @@ const products = [
  {name:"Kurkure Momo",price:150,cat:"momo",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
  {name:"Paneer Momo",price:100,cat:"momo",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
  {name:"Cheese Corn Momo",price:null,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
- {name:"Afghani Momo",price:150,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Tandoori Momo",price:150,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
- {name:"Chicken Momo",price:120,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
+ {name:"Afghani Momo",price:180,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Tandoori Momo",price:180,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chicken Momo",price:180,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
  {name:"Chocolate Momo",price:180,cat:"momo",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
  {name:"Classic Veg Burger",price:80,cat:"burger",desc:"Classic street-style veg burger.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"},
  {name:"Cheese Burger",price:100,cat:"burger",desc:"Burger with a cheesy twist.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
@@ -266,10 +280,12 @@ function updateCart(){
  const lines=document.getElementById("cartLines");
  if(!entries.length){lines.innerHTML='<div class="empty">Your cart is empty. Add some momos!</div>'}
  else{lines.innerHTML=entries.map(([name,q])=>{let p=products.find(x=>x.name===name).price;return `<div class="cart-line"><span>${name}<br><b>₹${p*q}</b></span><span class="qty"><button onclick="changeQty('${name}',-1)">−</button> ${q} <button onclick="changeQty('${name}',1)">+</button></span></div>`}).join("")}
- const subtotal=entries.reduce((s,[n,q])=>s+products.find(p=>p.name===n).price*q,0);const delivery=deliveryLocation.fee||0;document.getElementById("cartTotal").textContent="₹"+(subtotal+delivery);
+ const subtotal=entries.reduce((s,[n,q])=>s+products.find(p=>p.name===n).price*q,0);const delivery=deliveryLocation.km===null?0:deliveryLocation.fee;document.getElementById("cartTotal").textContent="₹"+(subtotal+delivery);const note=document.getElementById("cartDeliveryNote");if(note)note.textContent=deliveryLocation.km===null?"Delivery charge will be confirmed by the shop.":"Road distance "+deliveryLocation.km.toFixed(2)+" km • Delivery ₹"+delivery;
 }
 function changeQty(name,d){cart[name]=(cart[name]||0)+d;if(cart[name]<=0)delete cart[name];updateCart()}
 function toggleCart(){document.getElementById("cartPanel").classList.toggle("open")}
+function toggleMobileMenu(){const nav=document.getElementById("siteNav"),btn=document.querySelector(".menu-toggle");const open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(open))}
+function closeMobileMenu(){const nav=document.getElementById("siteNav"),btn=document.querySelector(".menu-toggle");nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}
 function buildOrderMessage(details={}){
  const entries=Object.entries(cart);let total=0;
  let lines=entries.map(([name,q])=>{const p=products.find(x=>x.name===name).price;total+=p*q;return `${name} x ${q} = ₹${p*q}`});
@@ -301,7 +317,7 @@ function getShopLocation(){
  return shopLocationPromise;
 }
 function deliveryBreakdown(km){
- const fee=km<=5?35:km<=10?45:70;
+ const fee=km<=5?40:km<=8?50:km<=10?50:70;
  return {fee};
 }
 async function calculateDeliveryFromGPS(){
@@ -339,13 +355,13 @@ async function calculateDeliveryFromGPS(){
   status.textContent=message;
   deliveryLocation={km:null,fee:0,lat:null,lon:null,address:""};
   document.getElementById("deliveryKm").value="";
-  estimate.textContent="Order checkout needs a location fix. Allow browser location access and retry.";
+  estimate.textContent="GPS could not calculate the distance. You can still continue; the shop will confirm the delivery charge on Instagram.";
   updateCart();
  }finally{btn.disabled=false;btn.textContent="📍 Use My Current Location"}
 }
 function updateDeliveryEstimate(){
  const el=document.getElementById("deliveryEstimate");
- if(el)el.textContent=deliveryLocation.km!==null?"Road distance: "+deliveryLocation.km.toFixed(2)+" km • Delivery charge: ₹"+deliveryLocation.fee:"Ranchi city delivery: ₹35–₹70. Share your location to calculate the exact charge.";
+ if(el)el.textContent=deliveryLocation.km!==null?"Road distance: "+deliveryLocation.km.toFixed(2)+" km • Delivery charge: ₹"+deliveryLocation.fee:"Ranchi city delivery: ₹40–₹70. You can continue without GPS; charge will be confirmed by the shop.";
  updateCart();
 }
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
@@ -365,9 +381,12 @@ async function placeWebsiteOrder(event){
  const instagramTab=window.open("about:blank","_blank");
  const submitButton=event.submitter;if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving order..."}
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:["Delivery charge to be confirmed by shop",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({customer_name:details.name,phone:details.phone,address:details.address,items,subtotal,delivery_charge,delivery_km:km,delivery_boy_pay,gst_rate:0,gst_amount:0,total,notes:[km===null?"Delivery charge pending shop confirmation":"Road distance calculated by GPS",details.payment,details.notes].filter(Boolean).join(" | "),status:"New"})});
   if(!response.ok){const error=await response.text();throw new Error(error||"Order could not be saved")}
-  if(instagramTab){instagramTab.location.href=url}else{alert("Order saved. Please open Instagram to notify the shop: "+url)}alert("Order saved! Instagram is opening. Send your order details by DM to @bhaphmomo.");
+  const orderMessage=buildOrderMessage({...details});
+  try{await navigator.clipboard.writeText(orderMessage)}catch(copyError){console.warn("Clipboard copy unavailable",copyError)}
+  if(instagramTab){instagramTab.location.href=url}else{alert("Please open Instagram and DM @bhaphmomo with your order details.")}
+  alert("Order saved! Your order details have been copied if clipboard permission is available. Open Instagram DM to @bhaphmomo and paste the message.");
  }catch(error){console.error("Order save error:",error);window.open(url,"_blank");alert("Instagram is opening, but online order saving failed. Please send your order details by DM to @bhaphmomo.");}
  finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Send order"}}
 }
