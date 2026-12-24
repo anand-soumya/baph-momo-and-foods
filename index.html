@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#21100d">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="description" content="Explore momos, burgers, sandwiches, Chinese favourites and rolls at Bhaph Momo & Foods. Ranchi city delivery. Order through Instagram DM.">
+<meta name="description" content="Fresh momos and street food in Ranchi. Browse the menu and order through Instagram DM @bhaphmomo.">
 <title>Bhaph Momo & Foods | Fresh Street Food</title>
+<link rel="canonical" href="https://bhaph-momo-and-foods-j3w6.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhaph Momo & Foods">
+<meta property="og:title" content="Bhaph Momo & Foods | Fresh Street Food">
+<meta property="og:description" content="Fresh momos and street food in Ranchi. Order through Instagram DM @bhaphmomo.">
+<meta property="og:url" content="https://bhaph-momo-and-foods-j3w6.onrender.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){
+ const host=location.hostname.toLowerCase();
+ if(host.endsWith("github.io")){
+  const path=location.pathname.replace(/^\/baph-momo-and-foods(?=\/|$)/,"") || "/";
+  location.replace("https://bhaph-momo-and-foods-j3w6.onrender.com"+path+location.search+location.hash);
+ }
+})();
+</script>
 <style>
 :root{--ink:#24130f;--cream:#fff8ef;--orange:#f07832;--red:#b93624;--muted:#796b63;--line:#eaded2;--green:#24734b}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
@@ -238,29 +254,29 @@ footer p{color:#c8b9ac!important}
 </div>
 <script>
 const products = [
- {name:"Steamed Momo",price:80,cat:"momo",desc:"Soft, steamed and served hot.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Jhol Momo",price:120,cat:"momo",desc:"Momos served with flavourful jhol.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Fried Momo",price:90,cat:"momo",desc:"Golden-fried momo with a crisp bite.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
- {name:"Kurkure Momo",price:150,cat:"momo",desc:"Extra-crispy street-style favourite.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Momo",price:100,cat:"momo",desc:"A paneer-filled momo favourite.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Corn Momo",price:null,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"},
- {name:"Afghani Momo",price:180,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"},
- {name:"Tandoori Momo",price:180,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"},
- {name:"Chicken Momo",price:180,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
- {name:"Chocolate Momo",price:180,cat:"momo",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
- {name:"Classic Veg Burger",price:80,cat:"burger",desc:"Classic street-style veg burger.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Burger",price:100,cat:"burger",desc:"Burger with a cheesy twist.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
- {name:"Crispy Aloo Burger",price:145,cat:"burger",desc:"Crispy potato patty burger.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Burger",price:150,cat:"burger",desc:"Paneer burger with street-food flavour.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80"},
- {name:"Veg Sandwich",price:149,cat:"sandwich",desc:"Fresh vegetable sandwich.",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Sandwich",price:170,cat:"sandwich",desc:"Cheese sandwich, made fresh.",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Chowmein",price:130,cat:"chinese",desc:"Street-style chowmein with paneer.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Chilli",price:140,cat:"chinese",desc:"Paneer tossed in a spicy Indo-Chinese sauce.",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"},
- {name:"Veg Manchurian",price:140,cat:"chinese",desc:"Veg Manchurian in a flavourful sauce.",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"},
- {name:"Veg Roll",price:80,cat:"rolls",desc:"A tasty vegetable roll.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
- {name:"Paneer Roll",price:90,cat:"rolls",desc:"Paneer-filled roll.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
- {name:"Cheese Roll",price:90,cat:"rolls",desc:"Cheesy roll, served hot.",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
- {name:"Spring Roll",price:100,cat:"rolls",desc:"Crispy spring roll.",img:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"}
+ {name:"Steamed Momo",price:80,cat:"momo",desc:"Soft, steamed and served hot.",img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85"},
+ {name:"Jhol Momo",price:120,cat:"momo",desc:"Momos served with flavourful jhol.",img:"https://images.squarespace-cdn.com/content/v1/574a312720c6471e63ec3849/1551050986986-GCE32CGNYNBXU1VBMGF8/IMG_1246.jpg?format=1000w"},
+ {name:"Fried Momo",price:90,cat:"momo",desc:"Golden-fried momo with a crisp bite.",img:"https://www.kkcfood.com/cdn/shop/files/Gemini_Generated_Image_im45ohim45ohim45.png?v=1768127735&width=700"},
+ {name:"Kurkure Momo",price:150,cat:"momo",desc:"Extra-crispy street-style favourite.",img:"https://dollopsbydipa.files.wordpress.com/2022/12/20221125_123743.jpg?w=1024"},
+ {name:"Paneer Momo",price:100,cat:"momo",desc:"A paneer-filled momo favourite.",img:"https://b.zmtcdn.com/data/pictures/chains/3/19605853/2aeab8f7acd4d7bc07c4fb013a91ed85.jpg?fit=around%7C700%3A700&crop=700%3A700%3B%2A%2C%2A"},
+ {name:"Cheese Corn Momo",price:null,cat:"momo",desc:"Cheesy corn-inspired filling.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=85"},
+ {name:"Afghani Momo",price:180,cat:"momo",desc:"Creamy Afghani-style special momo.",img:"https://b.zmtcdn.com/data/reviews_photos/759/a55fbd45c8a3100db09eb6aab875a759_1575401506.jpg"},
+ {name:"Tandoori Momo",price:180,cat:"momo",desc:"Tandoori-style smoky flavour.",img:"https://b.zmtcdn.com/data/pictures/chains/3/19605853/2aeab8f7acd4d7bc07c4fb013a91ed85.jpg?fit=around%7C700%3A700&crop=700%3A700%3B%2A%2C%2A&v=2"},
+ {name:"Chicken Momo",price:180,cat:"momo",desc:"Chicken momo — ask about today's availability.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85"},
+ {name:"Chocolate Momo",price:180,cat:"momo",desc:"A sweet chocolate momo treat.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85"},
+ {name:"Classic Veg Burger",price:80,cat:"burger",desc:"Classic street-style veg burger.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"},
+ {name:"Cheese Burger",price:100,cat:"burger",desc:"Burger with a cheesy twist.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"},
+ {name:"Crispy Aloo Burger",price:145,cat:"burger",desc:"Crispy potato patty burger.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=85"},
+ {name:"Paneer Burger",price:150,cat:"burger",desc:"Paneer burger with street-food flavour.",img:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_700/FOOD_CATALOG/IMAGES/CMS/2026/4/2/b590be2c-0cbe-4cb1-9215-f4602a6fdec2_b7a1a0e4-5029-411a-b0eb-dcc6f5ea853b.png"},
+ {name:"Veg Sandwich",price:149,cat:"sandwich",desc:"Fresh vegetable sandwich.",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=85"},
+ {name:"Cheese Sandwich",price:170,cat:"sandwich",desc:"Cheese sandwich, made fresh.",img:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_700/RX_THUMBNAIL/IMAGES/VENDOR/2025/6/16/6edacc06-d2e0-498d-988d-4e3049419979_1092689%20%281%29.jpg"},
+ {name:"Paneer Chowmein",price:130,cat:"chinese",desc:"Street-style chowmein with paneer.",img:"https://b.zmtcdn.com/data/reviews_photos/597/5c67b8bbb2112a50e2ff7b7288a1f597_1653724335.jpg"},
+ {name:"Paneer Chilli",price:140,cat:"chinese",desc:"Paneer tossed in a spicy Indo-Chinese sauce.",img:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_700/bgbtunxrlgsxgb0zo0bg"},
+ {name:"Veg Manchurian",price:140,cat:"chinese",desc:"Veg Manchurian in a flavourful sauce.",img:"https://static.toiimg.com/photo/112065501/112065501.jpg"},
+ {name:"Veg Roll",price:80,cat:"rolls",desc:"A tasty vegetable roll.",img:"https://b.zmtcdn.com/data/pictures/2/19326352/773608c3fbfe03a729fdaeeba1a997b4_o2_featured_v2.jpg"},
+ {name:"Paneer Roll",price:90,cat:"rolls",desc:"Paneer-filled roll.",img:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_700/n2d3kqorm1k7hivuc4lb"},
+ {name:"Cheese Roll",price:90,cat:"rolls",desc:"Cheesy roll, served hot.",img:"https://poojafoods.co.uk/cdn/shop/files/PaneerRolls_1.webp?v=1749670011"},
+ {name:"Spring Roll",price:100,cat:"rolls",desc:"Crispy spring roll.",img:"https://www.elloras.in/cdn/shop/products/80-Veg-Spring-Roll_1200x1200.jpg?v=1661595952"}
 ]
 let cart={};
 function renderMenu(filter="all"){
