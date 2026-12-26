@@ -10,8 +10,8 @@ android {
         applicationId = "in.bhaphmomo.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         buildConfigField("String", "SUPABASE_URL", "\"https://jfospjrsycaobfzwmiaf.supabase.co\"")
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable__E6N_LFuz88b1lysaY99uQ_-c719liA\"")
     }
