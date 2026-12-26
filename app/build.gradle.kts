@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+// Android test APK build configuration; no Play Store release.
 android {
     namespace = "in.bhaphmomo.app"
     compileSdk = 35
