@@ -7,7 +7,7 @@
 :root{--red:#b93624;--orange:#f07832;--cream:#fff8ef;--ink:#261713;--muted:#806f65;--line:#efdfd2;--green:#26734c}
 *{box-sizing:border-box}body{margin:0;background:#f7f1eb;color:var(--ink);font:15px Inter,system-ui,Arial,sans-serif;padding-bottom:86px}
 header{background:linear-gradient(125deg,#29130f,#6e2118);color:white;padding:18px max(18px,calc((100% - 720px)/2)) 20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:19px}.tag{font-size:11px;color:#ffd0a8;letter-spacing:1.5px;text-transform:uppercase;margin-top:5px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:19px;display:flex;align-items:center;gap:9px}.steam-logo{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;width:34px;height:34px;font-size:25px;line-height:1}.steam-logo .steam{position:absolute;bottom:23px;width:5px;height:13px;border:2px solid #ffe1c6;border-bottom:0;border-radius:50% 50% 0 0;opacity:0;animation:steamRise 2s ease-in-out infinite}.steam-logo .s1{left:7px;animation-delay:0s}.steam-logo .s2{left:15px;animation-delay:.55s}.steam-logo .s3{left:23px;animation-delay:1.1s}@keyframes steamRise{0%{transform:translateY(7px) scale(.65);opacity:0}25%{opacity:.9}100%{transform:translateY(-13px) scale(1.25);opacity:0}}@media(prefers-reduced-motion:reduce){.steam-logo .steam{animation:none;opacity:.45;transform:translateY(-5px)}}.tag{font-size:11px;color:#ffd0a8;letter-spacing:1.5px;text-transform:uppercase;margin-top:5px}
 .pill{border:1px solid #ffffff50;border-radius:99px;padding:7px 11px;font-size:12px;white-space:nowrap}
 main{max-width:720px;margin:auto;padding:16px}
 .welcome{font-size:25px;font-weight:850;letter-spacing:-.8px;margin:7px 0 3px}.muted{color:var(--muted);font-size:13px}
@@ -25,7 +25,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
 @media(min-width:600px){main{padding:22px}.welcome{font-size:29px}}
 </style></head>
 <body>
-<header><div class="top"><div><div class="brand">🥟 Bhaph Momo & Foods</div><div class="tag">Fresh street food · Ranchi</div></div><div class="pill">Customer app</div></div></header>
+<header><div class="top"><div><div class="brand"><span class="steam-logo" aria-label="Hot steamed momos"><span aria-hidden="true">🥟</span><i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i></span>Bhaph Momo & Foods</div><div class="tag">Fresh street food · Ranchi</div></div><div class="pill">Customer app</div></div></header>
 <main>
 <section id="home" class="page active">
 <div class="welcome">Good food, made fresh.</div><div class="muted">Your Bhaph Momo & Foods account</div>
