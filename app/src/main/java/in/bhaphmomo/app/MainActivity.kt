@@ -144,7 +144,8 @@ fun BhaphApp(){
                         cart.forEach{(n,q)->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("$n × $q");Text("₹${menu.first{it.name==n}.price!!*q}")}}
                         val subtotal=cart.entries.sumOf{(n,q)->menu.first{it.name==n}.price!!*q}
                         Text("Subtotal: ₹$subtotal",fontWeight=FontWeight.Bold)
-                        OutlinedTextField(phone,{phone=it},label={Text("Contact phone")},modifier=Modifier.fillMaxWidth(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Phone))\n                        OutlinedTextField(address,{address=it},label={Text("Delivery address")},modifier=Modifier.fillMaxWidth())
+                        OutlinedTextField(phone,{phone=it},label={Text("Contact phone")},modifier=Modifier.fillMaxWidth(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Phone))
+                        OutlinedTextField(address,{address=it},label={Text("Delivery address")},modifier=Modifier.fillMaxWidth())
                         OutlinedTextField(deliveryKm,{deliveryKm=it},label={Text("Road distance (km, confirm with shop)")},modifier=Modifier.fillMaxWidth(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal))
                         Button(onClick={
                             val km=deliveryKm.toDoubleOrNull()
