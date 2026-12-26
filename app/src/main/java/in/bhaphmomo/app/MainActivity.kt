@@ -65,7 +65,7 @@ private fun api(path:String, method:String, body:String?=null, token:String?=nul
 
 @Composable
 fun BhaphApp(){
-    var email by remember{mutableStateOf("")}; var password by remember{mutableStateOf("")}; var name by remember{mutableStateOf("")}
+    var email by remember{mutableStateOf("")}; var password by remember{mutableStateOf("")}; var name by remember{mutableStateOf("")}; var phone by remember{mutableStateOf("")}
     var signup by remember{mutableStateOf(false)}; var busy by remember{mutableStateOf(false)}
     var note by remember{mutableStateOf("Customer • Admin • Delivery")}
     var token by remember{mutableStateOf<String?>(null)}; var uid by remember{mutableStateOf<String?>(null)}
@@ -144,14 +144,14 @@ fun BhaphApp(){
                         cart.forEach{(n,q)->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("$n × $q");Text("₹${menu.first{it.name==n}.price!!*q}")}}
                         val subtotal=cart.entries.sumOf{(n,q)->menu.first{it.name==n}.price!!*q}
                         Text("Subtotal: ₹$subtotal",fontWeight=FontWeight.Bold)
-                        OutlinedTextField(address,{address=it},label={Text("Delivery address")},modifier=Modifier.fillMaxWidth())
+                        OutlinedTextField(phone,{phone=it},label={Text("Contact phone")},modifier=Modifier.fillMaxWidth(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Phone))\n                        OutlinedTextField(address,{address=it},label={Text("Delivery address")},modifier=Modifier.fillMaxWidth())
                         OutlinedTextField(deliveryKm,{deliveryKm=it},label={Text("Road distance (km, confirm with shop)")},modifier=Modifier.fillMaxWidth(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal))
                         Button(onClick={
                             val km=deliveryKm.toDoubleOrNull()
-                            if(cart.isEmpty()||address.length<5||km==null||km<=0){note="Add items, valid address and distance.";return@Button}
+                            if(cart.isEmpty()||address.length<5||phone.filter{it.isDigit()}.length !in 8..15||km==null||km<=0||km>10){note="Add items, valid phone, address and delivery distance up to 10 km.";return@Button}
                             val charge=if(km<=5)35 else if(km<=10)45 else 45
                             val itemsJson=JSONArray();cart.forEach{(n,q)->itemsJson.put(JSONObject().put("name",n).put("quantity",q).put("price",menu.first{it.name==n}.price))}
-                            val body=JSONObject().put("customer_id",uid).put("customer_name",email.substringBefore("@")).put("phone","0000000000").put("address",address).put("items",itemsJson).put("subtotal",subtotal).put("delivery_charge",charge).put("delivery_km",km).put("delivery_boy_pay",0).put("total",subtotal+charge).put("status","New").put("notes","Placed from Android app")
+                            val body=JSONObject().put("customer_id",uid).put("customer_name",email.substringBefore("@")).put("phone",phone.filter{it.isDigit()}).put("address",address).put("items",itemsJson).put("subtotal",subtotal).put("delivery_charge",charge).put("delivery_km",km).put("delivery_boy_pay",0).put("total",subtotal+charge).put("status","New").put("notes","Placed from Android app")
                             busy=true
                             io.execute{try{val(code,raw)=api("/rest/v1/orders","POST",body.toString(),token);if(code !in 200..299)throw Exception("Order failed: $raw");later{cart=emptyMap();busy=false;note="Order placed!";page="Orders";loadOrders(token!!,role!!,uid!!)}}catch(e:Exception){later{busy=false;note=e.message?:"Order failed"}}}
                         },enabled=!busy&&cart.isNotEmpty()){Text(if(busy)"Placing…" else "Place order")}
