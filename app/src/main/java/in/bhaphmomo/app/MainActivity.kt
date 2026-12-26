@@ -48,6 +48,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { BhaphApp() } }
 }
 
+private fun apiError(raw:String, code:Int):String {
+    return try {
+        val obj=JSONObject(raw.ifBlank { "{}" })
+        listOf("msg","message","error_description","error").firstNotNullOfOrNull { key ->
+            obj.optString(key).takeIf { it.isNotBlank() && it != "null" }
+        } ?: "Server returned HTTP $code. Please try again."
+    } catch (_:Exception) {
+        "Server returned HTTP $code. Please try again."
+    }
+}
+
 private fun api(path:String, method:String, body:String?=null, token:String?=null):Pair<Int,String>{
     val c=URL(BuildConfig.SUPABASE_URL+path).openConnection() as HttpURLConnection
     try {
@@ -99,18 +110,19 @@ fun BhaphApp(){
                             if(email.isBlank()||password.length<6||(signup&&name.isBlank())){note="Enter valid details. Password must have at least 6 characters.";return@Button}
                             busy=true;note="Connecting securely…"
                             io.execute{try{
-                                val data=JSONObject().put("email",email.trim()).put("password",password)
+                                val data=JSONObject().put("email",email.trim().lowercase()).put("password",password)
                                 if(signup)data.put("data",JSONObject().put("full_name",name.trim()))
                                 val (code,raw)=api(if(signup)"/auth/v1/signup" else "/auth/v1/token?grant_type=password","POST",data.toString())
                                 val obj=JSONObject(raw.ifBlank{"{}"})
-                                if(code !in 200..299)throw Exception(obj.optString("msg",obj.optString("error_description","Authentication failed")))
+                                if(code !in 200..299)throw Exception(apiError(raw,code))
                                 val t=obj.optString("access_token");val u=obj.optJSONObject("user")?:JSONObject()
                                 if(t.isBlank())throw Exception("Email confirmation may be required. Confirm your email, then sign in.")
                                 val id=u.optString("id")
                                 val (rc,rr)=api("/rest/v1/user_roles?select=role&user_id=eq.$id","GET",token=t)
-                                if(rc !in 200..299)throw Exception("Role verification failed.")
-                                val a=JSONArray(rr);val assigned=if(a.length()>0)a.getJSONObject(0).optString("role") else "customer"
-                                later{token=t;uid=id;role=assigned;page="Home";note="Signed in securely";busy=false}
+                                val a=if(rc in 200..299) JSONArray(rr) else JSONArray()
+                                val assigned=if(a.length()>0)a.getJSONObject(0).optString("role","customer") else "customer"
+                                val statusNote=if(rc in 200..299) "Signed in securely" else "Signed in as customer. Role check unavailable; admin/delivery access is disabled."
+                                later{token=t;uid=id;role=assigned;page="Home";note=statusNote;busy=false}
                             }catch(e:Exception){later{note=e.message?:"Sign in failed";busy=false}}}
                         },Modifier.fillMaxWidth().height(48.dp),enabled=!busy){Text(if(busy)"Please wait…" else if(signup)"Create account" else "Sign in")}
                         TextButton(onClick={signup=!signup;note=if(signup)"Create a customer account" else "Sign in"}){Text(if(signup)"Already registered? Sign in" else "New customer? Create account")}
