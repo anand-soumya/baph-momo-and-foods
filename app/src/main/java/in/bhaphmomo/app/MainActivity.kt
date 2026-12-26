@@ -1,4 +1,4 @@
-package in.bhaphmomo.app
+package com.bhaphmomo.app
 
 import android.os.Bundle
 import android.os.Handler
