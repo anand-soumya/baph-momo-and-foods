@@ -23,7 +23,7 @@ class MainActivity : Activity() {
     private var pendingGeoOrigin: String? = null
 
     companion object {
-        private const val HOME_URL = "https://bhaphmomo.onrender.com/"
+        private const val HOME_URL = "https://bhaphmomo.onrender.com/app.html"
         private const val LOCATION_REQUEST = 701
     }
 
