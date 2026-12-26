@@ -5,10 +5,10 @@ plugins {
 }
 // Android test APK build configuration; no Play Store release.
 android {
-    namespace = "in.bhaphmomo.app"
+    namespace = "com.bhaphmomo.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "in.bhaphmomo.app"
+        applicationId = "com.bhaphmomo.app"
         minSdk = 23
         targetSdk = 35
         versionCode = 2
