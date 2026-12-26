@@ -1,0 +1,1 @@
+# Keep the small WebView shell simple; no custom shrinking rules are required.
